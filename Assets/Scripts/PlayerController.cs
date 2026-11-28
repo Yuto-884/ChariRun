@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace KTC.Game
 {
+    [RequireComponent(typeof(Rigidbody2D))]
     public class PlayerController : MonoBehaviour
     {
         private const float JUMP_POWER = 15f;
