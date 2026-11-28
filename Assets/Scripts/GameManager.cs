@@ -36,6 +36,11 @@ namespace KTC.Game
             {
                 _gameOverText.gameObject.SetActive(false);
             }
+
+            if (_scoreText != null)
+            {
+                _scoreText.text = string.Format(ConstGame.SCORE_TEXT, 0);
+            }
         }
 
         private void Update()
@@ -89,7 +94,7 @@ namespace KTC.Game
 
             if (_gameOverText != null)
             {
-                _gameOverText.text = ConstGame.GAME_OVER_TEXT + "\n" + ConstGame.RESTART_TEXT;
+                _gameOverText.text = ConstGame.GAME_OVER_VIEW_TEXT;
                 _gameOverText.gameObject.SetActive(true);
             }
         }
