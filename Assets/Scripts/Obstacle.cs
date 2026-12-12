@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 namespace KTC.Game
@@ -19,6 +18,7 @@ namespace KTC.Game
 
         private void Update()
         {
+            // 経過時間に応じて、すべての障害物の移動速度を上げる
             float currentSpeed = MOVE_SPEED;
 
             if (_gameManager != null)
@@ -26,6 +26,7 @@ namespace KTC.Game
                 currentSpeed += _gameManager.ElapsedTime * ACCELERATION;
             }
 
+            // 速度が最大値を超えないようにする
             currentSpeed = Mathf.Min(currentSpeed, MAX_SPEED);
 
             transform.position += Vector3.left * currentSpeed * Time.deltaTime;
