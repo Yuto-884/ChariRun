@@ -7,7 +7,7 @@ namespace KTC.Game
     public class PlayerController : MonoBehaviour
     {
         private const float JUMP_POWER = 15f;
-        private const string GROUND_OBJECT_NAME = "Ground";
+        private const string GROUND_TAG = "Ground";
         private const string OBSTACLE_TAG = "Obstacle";
 
         private Rigidbody2D _rigidbody2D = null;
@@ -31,7 +31,7 @@ namespace KTC.Game
 
         private void OnCollisionEnter2D(Collision2D collision)
         {
-            if (collision.gameObject.name == GROUND_OBJECT_NAME)
+            if (collision.gameObject.CompareTag(GROUND_TAG))
             {
                 _isGrounded = true;
             }
@@ -39,7 +39,7 @@ namespace KTC.Game
 
         private void OnCollisionStay2D(Collision2D collision)
         {
-            if (collision.gameObject.name == GROUND_OBJECT_NAME)
+            if (collision.gameObject.CompareTag(GROUND_TAG))
             {
                 _isGrounded = true;
             }
@@ -47,7 +47,7 @@ namespace KTC.Game
 
         private void OnCollisionExit2D(Collision2D collision)
         {
-            if (collision.gameObject.name == GROUND_OBJECT_NAME)
+            if (collision.gameObject.CompareTag(GROUND_TAG))
             {
                 _isGrounded = false;
             }
@@ -57,7 +57,7 @@ namespace KTC.Game
         {
             if (other.gameObject.CompareTag(OBSTACLE_TAG))
             {
-                KTC.Game.GameManager gameManager = FindFirstObjectByType<KTC.Game.GameManager>();
+                GameManager gameManager = FindFirstObjectByType<GameManager>();
 
                 if (gameManager != null)
                 {
